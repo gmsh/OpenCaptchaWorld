@@ -1,3 +1,7 @@
+This repository is a fork of the original [Open_CaptchaWorld](https://github.com/Yaxin9Luo/Open_CaptchaWorld), with an additional CAPTCHA viewer for debugging. For details about the viewer, see [README.viewer.md](./README.viewer.md). The content below is from the original README.
+
+---
+
 <p align="center">
   <a href="https://github.com/Yaxin9Luo/Open_CaptchaWorld">
     <img src="./assets/band_image.png" style="height: 10em" alt="Open CaptchaWorld" />
