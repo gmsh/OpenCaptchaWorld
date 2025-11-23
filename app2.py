@@ -1,5 +1,6 @@
 import os
 import json
+import argparse
 from flask import Flask, render_template, request, jsonify, send_from_directory
 
 app = Flask(__name__, static_folder='static', template_folder='templates')
@@ -452,9 +453,17 @@ def list_puzzles():
     })
 
 if __name__ == '__main__':
+    # Parse command line arguments
+    parser = argparse.ArgumentParser(description='Run the CAPTCHA puzzle server')
+    parser.add_argument('--host', type=str, default='0.0.0.0',
+                       help='Host to bind the server to (default: 0.0.0.0)')
+    parser.add_argument('--port', type=int, default=7861,
+                       help='Port to bind the server to (default: 7861)')
+    args = parser.parse_args()
+
     # For local development
     if os.environ.get('DEVELOPMENT'):
-        app.run(debug=True, port=7861)
+        app.run(debug=True, host=args.host, port=args.port)
     else:
         # For production on Hugging Face Spaces
-        app.run(host='0.0.0.0', port=7861)
+        app.run(host=args.host, port=args.port)
